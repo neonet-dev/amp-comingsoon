@@ -1,0 +1,59 @@
+/* Ampere.ph brand colours and fonts (dark theme). */
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2-variations");
+}
+
+:root {
+  color-scheme: dark;
+  --base-100: oklch(20.5% 0.026 266); /* cards      ≈ #161B2A */
+  --base-200: oklch(17% 0.024 266); /* page       ≈ #10141F */
+  --base-300: oklch(27% 0.028 266); /* borders    ≈ #262D40 */
+  --content: oklch(94% 0.012 265); /* text       ≈ #E9ECF4 */
+  --primary: oklch(80% 0.165 72); /* Volt amber ≈ #F7AA2C */
+  --primary-content: oklch(22% 0.06 55);
+  --accent: oklch(74% 0.13 185); /* Current teal ≈ #2CC3B3 */
+  --success: oklch(72% 0.15 155);
+  --volt: #f5a524;
+  --volt-deep: #f97316;
+  --radius-box: 1.25rem;
+  --radius-field: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100dvh;
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  background: var(--base-200);
+  color: var(--content);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* signature "hero-volt" surface: navy with an amber glow top-right and a teal glow bottom-left */
+.hero-volt {
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in oklch, var(--volt) 45%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, color-mix(in oklch, var(--accent) 30%, transparent) 0%, transparent 60%),
+    linear-gradient(135deg, oklch(24% 0.05 266), oklch(16% 0.035 266));
+}
+.grid-bg {
+  background-image: radial-gradient(color-mix(in oklch, white 9%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

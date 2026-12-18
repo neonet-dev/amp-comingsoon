@@ -1,0 +1,215 @@
+---
+// Ampere.ph coming-soon page.
+import "../styles/global.css";
+
+const brand = {
+  name: "Ampere.ph",
+  email: "support@ampere.ph",
+  promise: "Every kilowatt, fairly shared.",
+};
+const title = `${brand.name} · Coming Soon`;
+const description =
+  "Fair-share power billing for Philippine buildings. Turn one utility bill and a phone full of meter photos into fair, provable tenant invoices.";
+
+// The sample bill on the right: neutral unit names and illustrative figures that add up to the utility bill.
+const tenants = [
+  { name: "Unit 101", kwh: 4120, amount: "₱52,749.95" },
+  { name: "Unit 102", kwh: 1035, amount: "₱13,251.51" },
+  { name: "Unit 201", kwh: 920, amount: "₱11,779.12" },
+  { name: "Unit 202", kwh: 165, amount: "₱2,112.56" },
+];
+const bill = "₱79,893.14"; // the four amounts above add up to this
+const maxKwh = Math.max(...tenants.map((t) => t.kwh));
+const mailto = `mailto:${brand.email}?subject=${encodeURIComponent("Early access to Ampere.ph")}`;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="page hero-volt">
+      <div class="dots grid-bg" aria-hidden="true"></div>
+
+      <header class="top">
+        <a href="/" class="logo" aria-label={brand.name}>
+          <img src="/mark.svg" alt="" width="40" height="40" />
+          <span class="word">ampere<span>.ph</span></span>
+        </a>
+        <span class="pill"><span class="pulse" aria-hidden="true"></span> Coming Soon</span>
+      </header>
+
+      <main class="hero">
+        <section class="copy">
+          <p class="eyebrow">For building owners and property managers</p>
+          <h1>One power bill.<br /><em>Every tenant,</em><br />billed fairly.</h1>
+          <p class="lead">
+            Snap the meters, upload the utility bill, and {brand.name} splits it into clear, provable tenant invoices.
+            No spreadsheets, no guesswork, no arguments.
+          </p>
+          <ul class="proof">
+            <li>Photo Proof on Every Invoice</li>
+            <li>Matches Your Utility Bill to the Peso</li>
+          </ul>
+          <div class="cta">
+            <a class="btn" href={mailto}>Get Early Access</a>
+            <span class="note">or write to <a href={mailto}>{brand.email}</a></span>
+          </div>
+        </section>
+
+        <aside class="card" aria-label="Example: one utility bill split across tenants">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Utility bill · Nov</div>
+              <div class="mono big">{bill}</div>
+            </div>
+            <div class="mono rate">₱12.80<span>/kWh</span></div>
+          </div>
+          <ul class="split">
+            {
+              tenants.map((t, i) => (
+                <li style={`--w:${(t.kwh / maxKwh) * 100}%; --d:${0.15 + i * 0.12}s`}>
+                  <div class="row">
+                    <span class="name">{t.name}</span>
+                    <span class="mono amt">{t.amount}</span>
+                  </div>
+                  <div class="bar"><span /></div>
+                  <div class="mono kwh">{t.kwh.toLocaleString("en-PH")} kWh</div>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="total">
+            <span>Total billed to tenants</span>
+            <span class="mono">{bill}</span>
+          </div>
+          <div class="card-foot">
+            <span class="ok" aria-hidden="true">✓</span>
+            <span>Matches the utility bill exactly</span>
+          </div>
+          <div class="sample">Sample Figures</div>
+        </aside>
+      </main>
+
+      <footer class="foot">
+        <span class="promise">Every kilowatt, <span>fairly shared.</span></span>
+        <span>© {year} {brand.name}</span>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: max(env(safe-area-inset-top), 1.5rem) clamp(1.25rem, 5vw, 4rem) 1.5rem;
+  }
+  .dots { position: absolute; inset: 0; opacity: 0.35; pointer-events: none; }
+  .top, .hero, .foot { position: relative; width: 100%; max-width: 72rem; margin: 0 auto; }
+
+  /* header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .logo img { border-radius: 10px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .word { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+  .word span { color: var(--primary); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 700; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .pulse { position: relative; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--primary); }
+  .pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary);
+    animation: ping 1.8s ease-out infinite;
+  }
+  @keyframes ping { to { transform: scale(2.8); opacity: 0; } }
+
+  /* hero */
+  .hero {
+    flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(2.5rem, 7vh, 5rem) 0;
+  }
+  h1 {
+    margin: 0.9rem 0 1.1rem; font-size: clamp(2.4rem, 5.4vw, 4.4rem); line-height: 1.04;
+    font-weight: 800; letter-spacing: -0.035em;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #fbbf24, var(--volt-deep));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { max-width: 36rem; margin: 0; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.6; color: color-mix(in oklch, var(--content) 80%, transparent); }
+  .proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: 0.92rem; font-weight: 600; }
+  .proof li { display: flex; align-items: center; gap: 0.5rem; }
+  .proof li::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; margin-top: 2.2rem; }
+  .btn {
+    display: inline-flex; align-items: center; padding: 0.95rem 1.6rem; border-radius: var(--radius-field);
+    background: var(--primary); color: var(--primary-content); font-weight: 800; text-decoration: none;
+    box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--volt) 70%, transparent); transition: transform 0.2s ease-out;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible, .note a:focus-visible { outline: 2px solid var(--content); outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: color-mix(in oklch, var(--content) 65%, transparent); }
+
+  /* sample bill card */
+  .card {
+    position: relative; padding: 1.5rem; border-radius: var(--radius-box);
+    background: color-mix(in oklch, var(--base-100) 82%, transparent); border: 1px solid var(--base-300);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7); backdrop-filter: blur(8px);
+  }
+  .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--base-300); }
+  .big { margin-top: 0.3rem; font-size: 1.7rem; font-weight: 700; }
+  .rate { color: var(--primary); font-weight: 700; }
+  .rate span { font-size: 0.75rem; opacity: 0.7; }
+  .split { margin: 0; padding: 0.6rem 0 0; list-style: none; }
+  .split li { padding: 0.7rem 0; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.93rem; }
+  .name { font-weight: 600; }
+  .amt { font-weight: 700; }
+  .bar { height: 0.4rem; margin: 0.45rem 0 0.3rem; border-radius: 999px; background: var(--base-300); overflow: hidden; }
+  .bar span {
+    display: block; height: 100%; width: var(--w); border-radius: inherit;
+    background: linear-gradient(90deg, var(--primary), var(--volt-deep));
+    transform-origin: left; animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both;
+  }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .kwh { font-size: 0.75rem; opacity: 0.6; }
+  .total { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--base-300); font-weight: 700; }
+  .card-foot {
+    display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-field); font-size: 0.85rem; font-weight: 600;
+    background: color-mix(in oklch, var(--success) 14%, transparent); color: var(--success);
+  }
+  .ok { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--success); color: oklch(18% 0.04 155); font-size: 0.8rem; font-weight: 800; flex: none; }
+  .sample { position: absolute; top: -0.7rem; right: 1.2rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--base-300); color: color-mix(in oklch, var(--content) 75%, transparent); }
+
+  /* footer */
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.85rem; color: color-mix(in oklch, var(--content) 60%, transparent); }
+  .promise { font-weight: 800; color: var(--content); }
+  .promise span { color: var(--primary); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .card { max-width: 30rem; }
+  }
+  @media (max-width: 480px) {
+    .pill { font-size: 0.78rem; padding: 0.4rem 0.75rem; }
+    .word { font-size: 1.3rem; }
+  }
+</style>

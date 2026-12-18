@@ -1,0 +1,13 @@
+{
+  "name": "amp-comingsoon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}
